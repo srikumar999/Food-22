@@ -1,0 +1,58 @@
+import Card from '@mui/material/Card';
+import CardActionArea from '@mui/material/CardActionArea';
+import CardContent from '@mui/material/CardContent';
+import CardMedia from '@mui/material/CardMedia';
+import Typography from '@mui/material/Typography';
+import Chip from '@mui/material/Chip';
+import Box from '@mui/material/Box';
+import { useNavigate } from 'react-router-dom';
+import LocalFireDepartmentIcon from '@mui/icons-material/LocalFireDepartment';
+
+function FoodCard({ product }) {
+  const navigate = useNavigate();
+  const imageUrl = product.image_url || product.image_small_url || '';
+  const calories = product.nutriments?.['energy-kcal_100g'];
+  const name = product.product_name || 'Unknown Product';
+  const brand = product.brands || '';
+
+  return (
+    <Card sx={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
+      <CardActionArea onClick={() => navigate(`/food/${product.id}`)} sx={{ flexGrow: 1 }}>
+        {imageUrl ? (
+          <CardMedia
+            component="img"
+            height="160"
+            image={imageUrl}
+            alt={name}
+            sx={{ objectFit: 'contain', p: 1, backgroundColor: '#fafafa' }}
+          />
+        ) : (
+          <Box sx={{ height: 160, display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#f0f0f0' }}>
+            <Typography variant="body2" color="text.secondary">No image</Typography>
+          </Box>
+        )}
+        <CardContent>
+          <Typography variant="subtitle1" fontWeight={600} gutterBottom noWrap>
+            {name}
+          </Typography>
+          {brand && (
+            <Typography variant="body2" color="text.secondary" noWrap gutterBottom>
+              {brand}
+            </Typography>
+          )}
+          {calories != null && (
+            <Chip
+              icon={<LocalFireDepartmentIcon />}
+              label={`${Math.round(calories)} kcal / 100g`}
+              size="small"
+              color="secondary"
+              variant="outlined"
+            />
+          )}
+        </CardContent>
+      </CardActionArea>
+    </Card>
+  );
+}
+
+export default FoodCard;
