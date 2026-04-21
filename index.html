@@ -1,0 +1,23 @@
+import { Routes, Route } from 'react-router-dom';
+import NavBar from './components/NavBar';
+import HomePage from './pages/HomePage';
+import DetailPage from './pages/DetailPage';
+import SavedPage from './pages/SavedPage';
+import Box from '@mui/material/Box';
+
+function App() {
+  return (
+    <>
+      <NavBar />
+      <Box sx={{ pt: 2, pb: 6 }}>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/food/:id" element={<DetailPage />} />
+          <Route path="/saved" element={<SavedPage />} />
+        </Routes>
+      </Box>
+    </>
+  );
+}
+
+export default App;
